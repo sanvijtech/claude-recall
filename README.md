@@ -36,7 +36,7 @@ In short: fewer model calls, a smaller fixed cost per session, and nothing runni
 - **Wider support:** many clients (Codex, Cursor, Gemini and more) and model providers. recall supports Claude Code only, and needs a recent build.
 - **Maturity:** a much longer track record and a large community.
 
-Choose recall if you mainly want lower token spend and minimal setup in Claude Code. Choose claude-mem if you want richer search, a viewer, or memory shared across several AI clients.
+Choose recall if you mainly want lower token spend and minimal setup in Claude Code.
 
 ## Storage
 
