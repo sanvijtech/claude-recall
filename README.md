@@ -11,6 +11,33 @@ Persistent, per-project memory for Claude Code, in the spirit of claude-mem, bui
 
 The token saving comes from progressive disclosure. A new session sees titles only, and pulls a note's details when it needs them instead of re-reading files or re-debugging. Whether it saves more than it costs depends on how often you revisit the same areas. Run `/recall stats` to see what the summarizer has spent.
 
+## recall vs claude-mem
+
+[claude-mem](https://github.com/thedotmack/claude-mem) is the established project in this space, and recall borrows its central idea: a small index up front, details on demand. recall differs in being as light as possible. This comparison is against claude-mem 17.3.2 (December 2026) with its default settings, from its README and docs.
+
+### Where recall is lighter
+
+| | recall | claude-mem (defaults) |
+| --- | --- | --- |
+| **Model calls** | At most one Haiku call per *turn*, and only for turns that edited files, hit an error or made 4+ tool calls. Read-only turns cost nothing. | One observer call per *tool call* (batch size 1), plus a summary at the end of each turn. Its docs warn that subagent-heavy runs can produce hundreds of observations. |
+| **Session-start index** | Newest 25 note titles, about 600–900 tokens. | 50 observations and 10 session summaries (its docs put an index row at 50–100 tokens). |
+| **What runs** | Nothing extra. It runs inside Claude Code as a hooks module. | A background worker (Bun and Express) on a localhost port, started by hooks. |
+| **What to install** | Only the plugin. | Node.js and Bun, plus uv and Python if you want Chroma vector search. |
+| **Storage** | One plain JSONL file per project, easy to read, edit, grep or delete. | A SQLite database with FTS5, plus an optional Chroma vector store. |
+| **Secret masking** | On: prompts and turn records pass through Claude Code's credential redactor before the model sees them. | Opt-in (`CLAUDE_MEM_REDACT_ENABLED`, off by default). Both strip `<private>…</private>`. |
+| **Moving parts that can break** | No daemon, port, PATH setup or database migrations. | Its troubleshooting guide covers worker restarts, PATH and hook-launcher errors, and database size. |
+
+In short: fewer model calls, a smaller fixed cost per session, and nothing running beside Claude Code.
+
+### Where claude-mem is stronger
+
+- **Search quality:** semantic (vector) search alongside full-text search. recall's search is keyword-only.
+- **More tools:** a web viewer, a timeline around any observation, and code-navigation tools.
+- **Wider support:** many clients (Codex, Cursor, Gemini and more) and model providers. recall supports Claude Code only, and needs a recent build.
+- **Maturity:** a much longer track record and a large community.
+
+Choose recall if you mainly want lower token spend and minimal setup in Claude Code. Choose claude-mem if you want richer search, a viewer, or memory shared across several AI clients.
+
 ## Storage
 
 `~/.claude/recall/projects/<project-key>/memories.jsonl`, one JSON note per line. The project key comes from the git main root, so worktrees share one memory. Edit or delete the file freely. Up to 1000 notes per project are kept; the oldest are dropped first.
