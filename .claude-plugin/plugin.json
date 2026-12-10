@@ -1,0 +1,16 @@
+{
+  "name": "recall",
+  "version": "0.1.0",
+  "description": "Persistent per-project memory: summarizes each working turn with a small model, injects a compact index into new sessions, and serves details on demand.",
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "sanvijtech"
+  },
+  "repository": "https://github.com/sanvijtech/claude-recall",
+  "keywords": [
+    "memory",
+    "context",
+    "tokens",
+    "hooks"
+  ]
+}

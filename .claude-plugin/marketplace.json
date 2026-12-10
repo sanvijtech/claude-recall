@@ -1,0 +1,13 @@
+{
+  "name": "claude-recall",
+  "owner": {
+    "name": "sanvijtech"
+  },
+  "plugins": [
+    {
+      "name": "recall",
+      "source": "./",
+      "description": "Persistent per-project memory: summarizes each working turn with a small model, injects a compact index into new sessions, and serves details on demand."
+    }
+  ]
+}
